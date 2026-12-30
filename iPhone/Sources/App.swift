@@ -154,7 +154,7 @@ final class ReaderController: UIViewController, UIDocumentPickerDelegate, WKNavi
             readResult = Result {
                 let values = try readableURL.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
                 guard values.isRegularFile == true, (values.fileSize ?? 0) <= 5_000_000 else { throw self.readerError("Choose a regular Markdown file smaller than 5 MB.") }
-                let data = try Data(contentsOf: readableURL, options: .mappedIfSafe)
+                let data = try Data(contentsOf: readableURL) // Own copy: the file may change after this block.
                 guard data.count <= 5_000_000, String(data: data, encoding: .utf8) != nil else { throw self.readerError("This file must be UTF-8 Markdown smaller than 5 MB.") }
                 return data
             }

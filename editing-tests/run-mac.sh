@@ -8,13 +8,12 @@ TID=com.example.clearleaf.editor-test
 ROOT=$(mktemp -d /tmp/clearleaf-mac-tests.XXXXXX)
 APP=$ROOT/Clearleaf.app
 BIN=$APP/Contents/MacOS/Clearleaf
-OUT=${1:-$ROOT/evidence}
+# Each run gets its own new folder, so it never reads old reports or touches your files.
+OUT=${1:-$ROOT/evidence}/run-$(date +%Y%m%d-%H%M%S)-$$
 FIX=$ROOT/fixtures
 SUPPORT="$HOME/Library/Application Support/$TID"
 LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 mkdir -p "$OUT" "$FIX"
-# Old reports must not stand in for this run.
-rm -f "$OUT"/*-results.json(N) "$OUT"/crash-expected.json "$OUT"/offline/webview-report.json "$OUT"/themes[12]/theme-results.json(N)
 fail=0
 note() { print -- "$*" | tee -a "$OUT/run.log"; }
 reset_test_state() { defaults delete $TID >/dev/null 2>&1; rm -rf "$SUPPORT"; }
