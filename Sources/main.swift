@@ -631,7 +631,8 @@ final class Reader: NSObject, WKNavigationDelegate, NSWindowDelegate, NSTextView
 final class App: NSObject, NSApplicationDelegate {
     let renderer = Renderer()
     var reader: Reader!
-    let verifying = CommandLine.arguments.contains { $0.hasPrefix("--verify") }
+    /// Test modes replace drafts and settings, so only a test copy (see run-mac.sh) accepts them.
+    let verifying = Bundle.main.bundleIdentifier?.hasSuffix(".editor-test") == true && CommandLine.arguments.contains { $0.hasPrefix("--verify") }
     func applicationWillFinishLaunching(_ notification: Notification) {
         reader = Reader(renderer: renderer)
         let menu = NSMenu(); NSApp.mainMenu = menu
@@ -677,7 +678,7 @@ final class App: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Test runs never take keyboard focus from whatever the person is typing in.
         if !verifying { NSApp.activate(ignoringOtherApps: true) }
-        let args = CommandLine.arguments
+        let args = verifying ? CommandLine.arguments : []
         if let i = args.firstIndex(of: "--verify-themes"), args.count > i + 2 { Task { await verifyThemes(URL(fileURLWithPath: args[i + 1]), output: URL(fileURLWithPath: args[i + 2])) }; return }
         if let i = args.firstIndex(of: "--verify-editor"), args.count > i + 2 { Task { await verifyEditor(URL(fileURLWithPath: args[i + 1]), output: URL(fileURLWithPath: args[i + 2])) }; return }
         if let i = args.firstIndex(of: "--verify-recover"), args.count > i + 2 { Task { await verifyRecover(URL(fileURLWithPath: args[i + 1]), output: URL(fileURLWithPath: args[i + 2])) }; return }
@@ -686,7 +687,7 @@ final class App: NSObject, NSApplicationDelegate {
         if reader.draftProblem != nil, !verifying { reader.offerDraftRecovery() }
     }
     func application(_ sender: NSApplication, openFiles filenames: [String]) {
-        let args = CommandLine.arguments
+        let args = verifying ? CommandLine.arguments : []
         if verifying && !args.contains("--verify-open") { sender.reply(toOpenOrPrint: .success); return }
         if let i = args.firstIndex(of: "--verify-open"), args.count > i + 1 { verifyOpen(output: URL(fileURLWithPath: args[i + 1])) }
         // One window: the last file wins, as in 1.1.
