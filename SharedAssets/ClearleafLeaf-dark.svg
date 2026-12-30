@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Clearleaf leaf">
+  <rect width="1024" height="1024" fill="#202629"/>
+  <path id="stem" d="M 213 819 C 278 707 414 551 636 354" fill="none" stroke="#D8E6CD" stroke-width="34" stroke-linecap="round"/>
+  <path id="leaf" d="M 260 730 C 166 467 342 225 795 210 C 831 541 635 793 365 759 C 323 754 289 744 260 730 Z" fill="#D8E6CD"/>
+  <path id="vein" d="M 291 726 C 371 596 497 467 641 350" fill="none" stroke="#202629" stroke-width="22" stroke-linecap="round"/>
+</svg>

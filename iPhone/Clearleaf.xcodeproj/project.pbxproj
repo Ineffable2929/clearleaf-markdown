@@ -1,0 +1,220 @@
+// !$*UTF8*$!
+{
+"archiveVersion" = 1;
+"classes" = {
+};
+"objectVersion" = 56;
+"objects" = {
+"1C0A00000000000000000001" = { "isa" = "PBXFileReference"; "lastKnownFileType" = "folder.assetcatalog"; "path" = "Assets.xcassets"; "sourceTree" = "<group>"; };
+"1C0A00000000000000000002" = { "isa" = "PBXBuildFile"; "fileRef" = "1C0A00000000000000000001"; };
+"ED1700000000000000000003" = { "isa" = "PBXFileReference"; "lastKnownFileType" = "sourcecode.swift"; "path" = "Sources/Theme.swift"; "sourceTree" = "<group>"; };
+"ED1700000000000000000004" = { "isa" = "PBXBuildFile"; "fileRef" = "ED1700000000000000000003"; };
+"ED1700000000000000000001" = { "isa" = "PBXFileReference"; "lastKnownFileType" = "sourcecode.swift"; "path" = "Sources/Editing.swift"; "sourceTree" = "<group>"; };
+"ED1700000000000000000002" = { "isa" = "PBXBuildFile"; "fileRef" = "ED1700000000000000000001"; };
+"000000000000000000000001" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "Sources/App.swift";
+"sourceTree" = "<group>";
+};
+"000000000000000000000002" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "000000000000000000000001";
+};
+"000000000000000000000003" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "Sources/Renderer.swift";
+"sourceTree" = "<group>";
+};
+"000000000000000000000004" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "000000000000000000000003";
+};
+"000000000000000000000005" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "Sources/Verification.swift";
+"sourceTree" = "<group>";
+};
+"000000000000000000000006" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "000000000000000000000005";
+};
+"000000000000000000000007" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "text";
+"path" = "Resources/Marked-LICENSE.md";
+"sourceTree" = "<group>";
+};
+"000000000000000000000008" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "000000000000000000000007";
+};
+"000000000000000000000009" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "text";
+"path" = "Resources/Reading sample.md";
+"sourceTree" = "<group>";
+};
+"00000000000000000000000A" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "000000000000000000000009";
+};
+"00000000000000000000000B" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "text";
+"path" = "Resources/marked.umd.js";
+"sourceTree" = "<group>";
+};
+"00000000000000000000000C" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "00000000000000000000000B";
+};
+"00000000000000000000000D" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "text";
+"path" = "Resources/render.js";
+"sourceTree" = "<group>";
+};
+"00000000000000000000000E" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "00000000000000000000000D";
+};
+"00000000000000000000000F" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "text";
+"path" = "Resources/style.css";
+"sourceTree" = "<group>";
+};
+"000000000000000000000010" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "00000000000000000000000F";
+};
+"000000000000000000000011" = {
+"isa" = "PBXFileReference";
+"explicitFileType" = "wrapper.application";
+"path" = "Clearleaf.app";
+"sourceTree" = "BUILT_PRODUCTS_DIR";
+};
+"000000000000000000000012" = {
+"isa" = "PBXGroup";
+"children" = ("000000000000000000000011",);
+"name" = "Products";
+"sourceTree" = "<group>";
+};
+"000000000000000000000013" = {
+"isa" = "PBXGroup";
+"children" = ("1C0A00000000000000000001","ED1700000000000000000003","ED1700000000000000000001","000000000000000000000001","000000000000000000000003","000000000000000000000005","000000000000000000000007","000000000000000000000009","00000000000000000000000B","00000000000000000000000D","00000000000000000000000F","000000000000000000000012",);
+"sourceTree" = "<group>";
+};
+"000000000000000000000014" = {
+"isa" = "PBXSourcesBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ("ED1700000000000000000004","ED1700000000000000000002","000000000000000000000002","000000000000000000000004","000000000000000000000006",);
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"000000000000000000000015" = {
+"isa" = "PBXResourcesBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ("1C0A00000000000000000002","000000000000000000000008","00000000000000000000000A","00000000000000000000000C","00000000000000000000000E","000000000000000000000010",);
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"000000000000000000000016" = {
+"isa" = "PBXFrameworksBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ();
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"000000000000000000000017" = {
+"isa" = "XCBuildConfiguration";
+"buildSettings" = {
+"PRODUCT_BUNDLE_IDENTIFIER" = "com.example.clearleaf.iphone";
+"PRODUCT_NAME" = "Clearleaf";
+"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+"INFOPLIST_FILE" = "Info.plist";
+"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+"TARGETED_DEVICE_FAMILY" = "1";
+"SWIFT_VERSION" = "5.0";
+"SDKROOT" = "iphoneos";
+"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+"CODE_SIGN_STYLE" = "Automatic";
+"DEVELOPMENT_TEAM" = "";
+"GENERATE_INFOPLIST_FILE" = "NO";
+"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+};
+"name" = "Debug";
+};
+"000000000000000000000018" = {
+"isa" = "XCBuildConfiguration";
+"buildSettings" = {
+"PRODUCT_BUNDLE_IDENTIFIER" = "com.example.clearleaf.iphone";
+"PRODUCT_NAME" = "Clearleaf";
+"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+"INFOPLIST_FILE" = "Info.plist";
+"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+"TARGETED_DEVICE_FAMILY" = "1";
+"SWIFT_VERSION" = "5.0";
+"SDKROOT" = "iphoneos";
+"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+"CODE_SIGN_STYLE" = "Automatic";
+"DEVELOPMENT_TEAM" = "";
+"GENERATE_INFOPLIST_FILE" = "NO";
+"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+};
+"name" = "Release";
+};
+"000000000000000000000019" = {
+"isa" = "XCConfigurationList";
+"buildConfigurations" = ("000000000000000000000017","000000000000000000000018",);
+"defaultConfigurationIsVisible" = 0;
+"defaultConfigurationName" = "Debug";
+};
+"00000000000000000000001A" = {
+"isa" = "PBXNativeTarget";
+"buildConfigurationList" = "000000000000000000000019";
+"buildPhases" = ("000000000000000000000014","000000000000000000000016","000000000000000000000015",);
+"buildRules" = ();
+"dependencies" = ();
+"name" = "Clearleaf";
+"productName" = "Clearleaf";
+"productReference" = "000000000000000000000011";
+"productType" = "com.apple.product-type.application";
+};
+"00000000000000000000001B" = {
+"isa" = "XCBuildConfiguration";
+"buildSettings" = {
+};
+"name" = "Debug";
+};
+"00000000000000000000001C" = {
+"isa" = "XCBuildConfiguration";
+"buildSettings" = {
+};
+"name" = "Release";
+};
+"00000000000000000000001D" = {
+"isa" = "XCConfigurationList";
+"buildConfigurations" = ("00000000000000000000001B","00000000000000000000001C",);
+"defaultConfigurationIsVisible" = 0;
+"defaultConfigurationName" = "Debug";
+};
+"00000000000000000000001E" = {
+"isa" = "PBXProject";
+"attributes" = {
+"LastUpgradeCheck" = "2700";
+};
+"buildConfigurationList" = "00000000000000000000001D";
+"compatibilityVersion" = "Xcode 14.0";
+"developmentRegion" = "en";
+"hasScannedForEncodings" = 0;
+"knownRegions" = ("en","Base",);
+"mainGroup" = "000000000000000000000013";
+"productRefGroup" = "000000000000000000000012";
+"projectDirPath" = "";
+"projectRoot" = "";
+"targets" = ("00000000000000000000001A",);
+};
+};
+"rootObject" = "00000000000000000000001E";
+}

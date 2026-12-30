@@ -1,0 +1,11 @@
+.DS_Store
+.module-cache/
+build/
+/Clearleaf.app
+DerivedData/
+xcuserdata/
+*.xcworkspace
+*.ipa
+*.mobileprovision
+*.p12
+__pycache__/
