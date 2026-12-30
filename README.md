@@ -74,7 +74,7 @@ With a free Apple ID, the app stops opening after 7 days. Press **Run** again to
 
 - **Editing and saving have not been checked on a real iPad or iPhone.** They pass automated tests in Apple's simulators. Keep a backup of anything important until you have tried it on your own device.
 - Files that live in iCloud Drive or another cloud service have not been tested when two devices change the same file.
-- The Mac app has been tested on macOS 27 only. Older versions may work.
+- The Mac app has been tested on macOS 27 only. The copy you build runs on your version of macOS or newer.
 - On the Mac, a file that another app changes is not reloaded on its own. Open it again to see the new version.
 - Typing may slow down in files close to 5 MB, because the draft is saved after every change.
 - The Mac app uses the standard blank app icon. The leaf icon is on iPad and iPhone.
