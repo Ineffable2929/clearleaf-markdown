@@ -364,6 +364,7 @@ extension ReaderController {
                 try editingSession?.open(text: text, bytes: bytes, url: url, bookmark: bookmark)
                 currentURL = url
                 if let bookmark = bookmark { UserDefaults.standard.set(bookmark, forKey: "lastDocument") }
+                else { UserDefaults.standard.removeObject(forKey: "lastDocument") }
                 reopenItem.isEnabled = true
                 refreshDocumentActions()
             } catch { showError("A copy was exported, but Clearleaf could not reopen it. Your draft remains on this device. \(error.localizedDescription)") }

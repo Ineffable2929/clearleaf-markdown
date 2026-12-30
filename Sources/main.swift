@@ -258,6 +258,7 @@ final class Reader: NSObject, WKNavigationDelegate, NSWindowDelegate, NSTextView
         recoveredDraft = false
         refreshState()
         render()
+        window.makeKeyAndOrderFront(nil) // The window may have been closed; never start a document out of sight.
         return true
     }
     func requestNew() {

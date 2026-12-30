@@ -229,6 +229,38 @@ extension App {
             log.check("size saved under readerZoom", abs((UserDefaults.standard.object(forKey: "readerZoom") as? Double ?? 0) - 1.1) < 0.001)
             await snapshot("editor-plum", output: output)
 
+            // 9b. Closing asks first, and never loses work by accident. Quitting uses the same confirmClose.
+            let closing = fixtures.appendingPathComponent("closing.md")
+            let closingBytes = Data("# Closing\n".utf8)
+            try closingBytes.write(to: closing)
+            reader.open(closing)
+            reader.setMode(.edit)
+            type("Not saved yet\n"); await pause(0.1)
+            let unsaved = reader.editor.string
+            func draftOnDisk() -> String? { try? MarkdownSession(draftURL: reader.draftURL).text }
+            var closed: Bool?
+            choices = [2]
+            reader.confirmClose { closed = $0 }
+            log.check("Cancel stops closing and keeps the draft", closed == false && reader.session?.isDirty == true && draftOnDisk() == unsaved)
+            choices = [2]
+            reader.window.performClose(nil); await pause(0.1)
+            log.check("Cancel keeps the window open", reader.window.isVisible && reader.editor.string == unsaved)
+            try outside.write(to: closing, options: .atomic)
+            choices = [0]; closed = nil
+            reader.confirmClose { closed = $0 }
+            log.check("a failed Save stops closing and keeps both versions", closed == false && reader.session?.isDirty == true && draftOnDisk() == unsaved && (try? Data(contentsOf: closing)) == outside)
+            choices = [1]; closed = nil
+            reader.confirmClose { closed = $0 }
+            log.check("Don’t Save clears the draft and leaves the file alone", closed == true && reader.session?.isDirty == false && draftOnDisk() == "" && (try? Data(contentsOf: closing)) == outside)
+            reader.open(closing)
+            reader.setMode(.edit)
+            type("Saved on close\n"); await pause(0.1)
+            choices = [0]
+            reader.window.performClose(nil); await pause(0.2)
+            log.check("Save writes the file and closes the window", !reader.window.isVisible && (try? Data(contentsOf: closing)) == outside + Data("Saved on close\n".utf8))
+            reader.requestNew(); await pause(0.1)
+            log.check("New after closing shows the window again", reader.window.isVisible && reader.mode == .edit && reader.session?.draft.isNew == true)
+
             // 10. Leave an unsaved draft and crash. The next launch must recover it.
             let crash = fixtures.appendingPathComponent("crash.md")
             let crashBytes = Data("# Crash test\r\n\r\nBefore the crash\r\n".utf8)
