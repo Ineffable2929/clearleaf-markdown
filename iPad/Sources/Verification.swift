@@ -150,6 +150,7 @@ extension ReaderController {
                 do { try session.save(); results["conflictRejected"] = false }
                 catch { results["conflictRejected"] = true; results["conflictError"] = error.localizedDescription }
                 results["conflictPreservesBoth"] = try Data(contentsOf: fixture) == outside && session.text == edited + "unsaved"
+                results["copyHasItsOwnName"] = exportName(adopt: false) == "Editing copy.md" && exportName(adopt: true) == "Editing.markdown"
                 exportMarkdown(adopt: false)
                 try await Task.sleep(nanoseconds: 700_000_000)
                 try await waitForExportPicker()

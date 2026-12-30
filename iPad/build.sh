@@ -13,6 +13,8 @@ OUT="$STAGE/Clearleaf.app"
 mkdir -p "$OUT" "$PWD/.module-cache"
 SDKROOT="$SDK" xcrun --sdk "$SDK_KIND" swiftc Sources/*.swift -swift-version 5 -sdk "$SDK" -target "$TARGET" -module-cache-path "$PWD/.module-cache" -o "$OUT/Clearleaf" -framework UIKit -framework WebKit -framework JavaScriptCore -framework UniformTypeIdentifiers -framework CryptoKit
 cp Info.plist "$OUT/Info.plist"
+# Xcode fills this in from the project. Outside Xcode, use the placeholder.
+/usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier com.example.clearleaf.ipad" "$OUT/Info.plist"
 cp Resources/{marked.umd.js,render.js,style.css,Marked-LICENSE.md} "$OUT/"
 xcrun actool Assets.xcassets --compile "$OUT" --platform "$SDK_KIND" --minimum-deployment-target 17.0 --target-device ipad --app-icon AppIcon --output-partial-info-plist "$STAGE/icon-info.plist" --output-format human-readable-text
 python3 - "$OUT/Info.plist" "$STAGE/icon-info.plist" <<'ICON_PLIST'

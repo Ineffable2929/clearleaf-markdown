@@ -312,6 +312,11 @@ extension ReaderController {
         }
         catch { showError(error.localizedDescription) }
     }
+    /// A copy gets its own name, so saving it beside the original does not offer to replace the original.
+    func exportName(adopt: Bool) -> String {
+        guard let name = currentURL?.lastPathComponent else { return "Untitled.md" }
+        return adopt ? name : (name as NSString).deletingPathExtension + " copy.md"
+    }
     func exportMarkdown(adopt: Bool) {
         guard let session = editingSession, !exporting, presentedViewController == nil else { return }
         do {
@@ -319,7 +324,7 @@ extension ReaderController {
             // earlier export still owned by a file provider. Never write beside a source.
             let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            let file = folder.appendingPathComponent(currentURL?.lastPathComponent ?? "Untitled.md")
+            let file = folder.appendingPathComponent(exportName(adopt: adopt))
             try session.documentData.write(to: file, options: .atomic)
             let picker = UIDocumentPickerViewController(forExporting: [file], asCopy: true)
             picker.delegate = self
